@@ -1,0 +1,27 @@
+<div class="py-5">
+    <h3>Register Now :</h3>
+    <div *ngIf="errMessage" class = "alert alert-danger">{{errMessage}}</div>
+    <form  (ngSubmit)="submitLogin(loginForm)" [formGroup]="loginForm">
+        <div class="my-3">
+            <label for="email">Email</label>
+            <input formControlName="email" type="email" class="form-control" id="email" placeholder="Enter your email">
+            <div *ngIf="loginForm.get('email')?.errors && loginForm.get('email')?.touched" class="alert alert-danger">
+                <p *ngIf="loginForm.get('email')?.errors?.['required'] " > Email is Required</p>
+                <p *ngIf="loginForm.get('email')?.errors?.['email'] "> Email Format is Wrong</p>
+            </div>
+        </div>
+        <div class="my-3">
+            <label for="password">Password</label>
+            <input formControlName="password" type="password" class="form-control" id="password" placeholder="Enter your password">
+            <div *ngIf="loginForm.get('password')?.errors && loginForm.get('password')?.touched" class="alert alert-danger">
+                <p *ngIf="loginForm.get('password')?.errors?.['required'] " >Password is Required</p>
+                <p *ngIf="loginForm.get('password')?.errors?.['pattern'] " >Password Pattern is not Right</p>
+                <p *ngIf="loginForm.get('password')?.errors?.['minlength'] " >Password min length should be more than 6 char</p>
+            </div>
+        </div>
+        <button *ngIf="!loading" [disabled]="!loginForm.valid" type="submit" class="btn btn-success d-block ms-auto">Login</button>
+        <button *ngIf="loading"  type="button" class="btn btn-success d-block ms-auto">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+        </button>
+    </form>
+</div>

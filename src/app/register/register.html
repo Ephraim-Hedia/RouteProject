@@ -1,0 +1,52 @@
+<div class="py-5">
+    <h3>Register Now :</h3>
+    <div *ngIf="errMessage" class = "alert alert-danger">{{errMessage}}</div>
+    <form  (ngSubmit)="submitRegister(registerForm)" [formGroup]="registerForm">
+        <div class="my-3">
+            <label for="name">Name</label>
+            <input formControlName="name" type="text" class="form-control" id="name" placeholder="Enter your name">
+            <div *ngIf="registerForm.get('name')?.errors && registerForm.get('name')?.touched" class="alert alert-danger">
+                <p *ngIf="registerForm.get('name')?.errors?.['required'] " > Name is Required</p>
+                <p *ngIf="registerForm.get('name')?.errors?.['minlength'] "> Min Lenth is 3 Charater</p>
+                <p *ngIf="registerForm.get('name')?.errors?.['maxlength'] "> Max Lenth is 20 Charater</p>
+            </div>
+        </div>
+
+        <div class="my-3">
+            <label for="email">Email</label>
+            <input formControlName="email" type="email" class="form-control" id="email" placeholder="Enter your email">
+            <div *ngIf="registerForm.get('email')?.errors && registerForm.get('email')?.touched" class="alert alert-danger">
+                <p *ngIf="registerForm.get('email')?.errors?.['required'] " > Email is Required</p>
+                <p *ngIf="registerForm.get('email')?.errors?.['email'] "> Email Format is Wrong</p>
+            </div>
+        </div>
+        <div class="my-3">
+            <label for="password">Password</label>
+            <input formControlName="password" type="password" class="form-control" id="password" placeholder="Enter your password">
+            <div *ngIf="registerForm.get('password')?.errors && registerForm.get('password')?.touched" class="alert alert-danger">
+                <p *ngIf="registerForm.get('password')?.errors?.['required'] " >Password is Required</p>
+                <p *ngIf="registerForm.get('password')?.errors?.['pattern'] " >Password Pattern is not Right</p>
+                <p *ngIf="registerForm.get('password')?.errors?.['minlength'] " >Password min length should be more than 6 char</p>
+            </div>
+        </div>
+        <div class="my-3">
+            <label for="rePassword">Confirm Password</label>
+            <input formControlName="rePassword" type="password" class="form-control" id="rePassword" placeholder="Confirm your password">
+            <div *ngIf="registerForm.get('rePassword')?.errors && registerForm.get('rePassword')?.touched" class="alert alert-danger">
+                <p *ngIf="registerForm.get('rePassword')?.errors?.['required'] " >Confirm Password is Required</p>
+            </div>
+        </div>
+        <div class="my-3">
+            <label for="phone">Phone</label>
+            <input formControlName="phone" type="tel" class="form-control" id="phone" placeholder="Enter your phone">
+            <div *ngIf="registerForm.get('phone')?.errors && registerForm.get('phone')?.touched" class="alert alert-danger">
+                <p *ngIf="registerForm.get('phone')?.errors?.['required']" >Phone Number is Required</p>
+                <p *ngIf="registerForm.get('phone')?.errors?.['pattern'] " >Please Enter Egyptain Number</p>
+            </div>
+        </div>
+        <button *ngIf="!loading" [disabled]="!registerForm.valid" type="submit" class="btn btn-success d-block ms-auto">Register</button>
+        <button *ngIf="loading"  type="button" class="btn btn-success d-block ms-auto">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+        </button>
+    </form>
+</div>
